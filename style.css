@@ -1,0 +1,322 @@
+:root {
+    --bg-color: #0b0c10;
+    --text-primary: #f8f8ff;
+    --text-secondary: #c5c6c7;
+    --accent-color: #ffd700;
+    --accent-glow: rgba(255, 215, 0, 0.4);
+    --card-bg: rgba(25, 26, 35, 0.5);
+    --card-border: rgba(255, 255, 255, 0.1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+    line-height: 1.6;
+}
+
+/* Background Effects */
+@keyframes move-twink-back {
+    from {background-position: 0 0;}
+    to {background-position: -10000px 5000px;}
+}
+
+.stars, .twinkling {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+}
+
+.stars {
+    /* 簡易 css 星星背景 */
+    background: #000 url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><circle cx="10" cy="10" r="1.5" fill="white" opacity="0.8"/><circle cx="150" cy="50" r="2" fill="white" opacity="0.5"/><circle cx="80" cy="120" r="1" fill="white" opacity="0.3"/><circle cx="120" cy="180" r="2.5" fill="white" opacity="0.6"/><circle cx="40" cy="80" r="1.5" fill="white" opacity="0.9"/></svg>') repeat;
+}
+
+.twinkling {
+    /* 移動的雲霧感 */
+    background: transparent url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"><rect width="100%" height="100%" fill="rgba(0,0,0,0.4)"/></svg>') repeat;
+    animation: move-twink-back 200s linear infinite;
+    z-index: -1;
+}
+
+/* Canvas 裝飾用，放在背景與內容之間 */
+#particle-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Layout */
+.container {
+    width: 90%;
+    max-width: 500px;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+header {
+    margin-bottom: 2.5rem;
+    animation: fadeInDown 1s ease-out;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 0.8rem;
+    background: linear-gradient(45deg, #fff, var(--accent-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 20px var(--accent-glow);
+    letter-spacing: 2px;
+}
+
+header p {
+    color: var(--text-secondary);
+    font-size: 1.05rem;
+}
+
+/* Views Management */
+.view {
+    width: 100%;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.view.active {
+    display: flex;
+    animation: fadeIn 0.8s forwards;
+}
+
+.view.hidden {
+    display: none !important;
+}
+
+/* Mystic Button */
+.mystic-button {
+    background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.03));
+    border: 1px solid var(--accent-color);
+    padding: 1.2rem 3rem;
+    border-radius: 50px;
+    color: var(--accent-color);
+    font-size: 1.3rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    box-shadow: 0 0 15px var(--accent-glow);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    position: relative;
+    overflow: hidden;
+}
+
+.mystic-button::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 50%; height: 100%;
+    background: linear-gradient(to right, transparent, rgba(255,255,255,0.3), transparent);
+    transform: skewX(-20deg);
+    transition: all 0.5s ease;
+}
+
+.mystic-button:hover::before {
+    left: 150%;
+}
+
+.mystic-button:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 5px 25px var(--accent-glow);
+    background: rgba(255, 215, 0, 0.15);
+}
+
+.mystic-button:active {
+    transform: translateY(2px);
+}
+
+.mystic-button.secondary {
+    border-color: rgba(255,255,255,0.3);
+    color: var(--text-primary);
+    box-shadow: none;
+    background: rgba(255,255,255,0.05);
+    margin-top: 2rem;
+    padding: 0.8rem 2rem;
+    font-size: 1.1rem;
+}
+
+.mystic-button.secondary:hover {
+    border-color: #fff;
+    box-shadow: 0 0 15px rgba(255,255,255,0.3);
+}
+
+/* Loading Effects */
+.magic-circle {
+    width: 90px;
+    height: 90px;
+    border: 3px solid transparent;
+    border-top-color: var(--accent-color);
+    border-bottom-color: var(--accent-color);
+    border-radius: 50%;
+    animation: spin 1.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) infinite;
+    margin-bottom: 1.5rem;
+    position: relative;
+}
+
+.magic-circle::before, .magic-circle::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+}
+
+.magic-circle::before {
+    top: 5px; left: 5px; right: 5px; bottom: 5px;
+    border: 2px solid transparent;
+    border-left-color: #fff;
+    border-right-color: #fff;
+    animation: spin-reverse 2s linear infinite;
+}
+
+.magic-circle::after {
+    top: 15px; left: 15px; right: 15px; bottom: 15px;
+    border: 1px dashed rgba(255, 215, 0, 0.5);
+    animation: spin 3s linear infinite;
+}
+
+.loading-text {
+    color: var(--accent-color);
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+    animation: pulse 1.5s infinite;
+}
+
+/* Glassmorphism Result Card */
+.glass-panel {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-radius: 20px;
+    padding: 2.5rem 2rem;
+    width: 100%;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+    position: relative;
+    overflow: hidden;
+    animation: float 6s ease-in-out infinite, glassGlow 3s infinite alternate;
+}
+
+#fortune-type {
+    font-size: 3.2rem;
+    color: var(--accent-color);
+    margin-bottom: 0.5rem;
+    text-shadow: 0 0 15px var(--accent-glow);
+}
+
+.tags {
+    margin-bottom: 1.8rem;
+}
+
+.tag {
+    background: rgba(255,255,255,0.1);
+    padding: 0.4rem 1.2rem;
+    border-radius: 20px;
+    font-size: 0.95rem;
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.2);
+    letter-spacing: 1px;
+}
+
+.description {
+    font-size: 1.2rem;
+    margin-bottom: 1.5rem;
+    line-height: 1.8;
+}
+
+.divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    margin: 1.5rem 0;
+}
+
+.quote {
+    font-style: italic;
+    color: var(--accent-color);
+    font-size: 1.1rem;
+    opacity: 0.95;
+    font-weight: 300;
+}
+
+/* Keyframes */
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes spin-reverse {
+    0% { transform: rotate(360deg); }
+    100% { transform: rotate(-360deg); }
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-12px); }
+    100% { transform: translateY(0px); }
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; text-shadow: 0 0 10px var(--accent-glow); }
+}
+
+@keyframes glassGlow {
+    from { box-shadow: 0 15px 35px rgba(0,0,0,0.6), inset 0 0 0 transparent; }
+    to { box-shadow: 0 15px 35px rgba(0,0,0,0.6), inset 0 0 20px rgba(255,215,0,0.05); }
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    header h1 { font-size: 2rem; }
+    .glass-panel { padding: 2rem 1.5rem; }
+    #fortune-type { font-size: 2.8rem; }
+    .mystic-button { padding: 1rem 2.5rem; font-size: 1.1rem;}
+}

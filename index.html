@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔮 神秘星空運勢占卜</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 動態背景層 -->
+    <div class="stars"></div>
+    <div class="twinkling"></div>
+    
+    <div class="container">
+        <header>
+            <h1>🔮 神秘星空占卜</h1>
+            <p>閉上眼睛，在心中默念你的問題，<br>然後點擊下方按鈕...</p>
+        </header>
+
+        <main>
+            <!-- 首頁畫面 -->
+            <div id="landing-view" class="view active">
+                <button id="draw-btn" class="mystic-button">
+                    <span class="button-content">✨ 抽取今日運勢</span>
+                </button>
+            </div>
+
+            <!-- 載入中畫面 -->
+            <div id="loading-view" class="view hidden">
+                <div class="magic-circle"></div>
+                <p class="loading-text">星辰正在為你指引方向...</p>
+            </div>
+
+            <!-- 結果畫面 -->
+            <div id="result-view" class="view hidden">
+                <div class="result-card glass-panel">
+                    <h2 id="fortune-type">運勢</h2>
+                    <div class="tags">
+                        <span id="fortune-category" class="tag">類別</span>
+                    </div>
+                    <p id="fortune-desc" class="description">說明文字</p>
+                    <div class="divider"></div>
+                    <p id="fortune-quote" class="quote">「結語」</p>
+                </div>
+                <button id="retry-btn" class="mystic-button secondary">
+                    <span class="button-content">🔄 再占卜一次</span>
+                </button>
+            </div>
+        </main>
+    </div>
+
+    <!-- 粒子特效用的 canvas -->
+    <canvas id="particle-canvas"></canvas>
+
+    <script src="script.js"></script>
+</body>
+</html>
